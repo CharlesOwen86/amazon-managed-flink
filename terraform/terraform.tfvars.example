@@ -1,0 +1,24 @@
+# Copy to terraform.tfvars (gitignored) and fill in account-specific values.
+#   copy terraform\terraform.tfvars.example terraform\terraform.tfvars
+
+aws_region   = "us-east-1"
+project_name = "amazon-msf"
+environment  = "dev"
+
+# Leave empty to let Terraform generate a unique bucket name.
+bucket_name = ""
+
+# All compute/streaming services stay off until you accept the bill.
+enable_kinesis = false
+enable_msk = false
+enable_msf = false
+enable_opensearch = false
+
+kinesis_stream_mode = "ON_DEMAND"
+flink_runtime       = "FLINK-1_18"
+flink_jar_key       = "artifacts/streaming-job.jar"
+msf_parallelism     = 1
+
+# Required when enable_msk or enable_opensearch is true.
+vpc_id     = "vpc-xxxxxxxx"
+subnet_ids = ["subnet-aaaaaaaa", "subnet-bbbbbbbb"]
